@@ -47,6 +47,7 @@ export const EXPERIENCES = [
 // Work panels: screenshots live in public/images/projects. `url` is omitted for
 // projects that are not public (the Multiparadise redesign runs locally). Private
 // automations have no screenshot: `visual` picks the illustration shown in the frame.
+// With neither `image` nor `visual`, the panel shows only its copy.
 export const PROJECTS = [
   { id: "ottawa", big: "ottawa ford", image: "ottawa-ford", url: "https://www.ottawaforddealers.com/", tools: ["WordPress", "Child theme", "Custom design"] },
   { id: "qsm", big: "qsm", visual: "n8n", tools: ["n8n", "Gemini", "Next.js", "Supabase"] },
@@ -54,5 +55,5 @@ export const PROJECTS = [
   { id: "leadbox", big: "leadbox", image: "leadbox", url: "https://leadboxhq.com/", tools: ["WordPress", "Vue.js", "Integrations", "Automations"] },
   { id: "mcontigo", big: "mcontigo", visual: "pipeline", tools: ["Python", "pandas", "Google Sheets API"] },
   { id: "dropanas", big: "dropanas", image: "dropanas", url: "https://dropanas.com/", tools: ["Laravel", "Admin modules", "Dropshipping"] },
-  { id: "multi", big: "multiparadise", image: "multiparadise", tools: ["Laravel 13", "Vue 3", "Inertia", "Tailwind 4"] },
+  { id: "multi", big: "multiparadise", tools: ["Laravel 13", "Vue 3", "Inertia", "Tailwind 4"] },
 ];

@@ -3,10 +3,10 @@ import { WHATSAPP_URL } from "../data/contacts";
 import Arrow from "../components/Arrow";
 
 const PROOF_LOGOS = [
-  { src: "/images/andres.jpg", photo: true },
-  { src: "/images/chevrolet.png" },
-  { src: "/images/gmc.png" },
-  { src: "/images/ford.png" },
+  { src: "/images/andres-avatar.jpg", photo: true },
+  { src: "/images/chevrolet.webp" },
+  { src: "/images/gmc.webp" },
+  { src: "/images/ford.webp" },
 ];
 
 const STATS = [

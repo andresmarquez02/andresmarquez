@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 
 const BRANDS = [
-  { name: "Chevrolet", logo: "/images/chevrolet.png" },
-  { name: "GMC", logo: "/images/gmc.png" },
-  { name: "Land Rover", logo: "/images/landrover.png" },
-  { name: "Ford", logo: "/images/ford.png" },
+  { name: "Chevrolet", logo: "/images/chevrolet.webp" },
+  { name: "GMC", logo: "/images/gmc.webp" },
+  { name: "Land Rover", logo: "/images/landrover.webp" },
+  { name: "Ford", logo: "/images/ford.webp" },
   // dark artwork: inverted on the dark theme so it stays readable
   { name: "Leadbox", logo: "/images/leadboxLogo.png", invert: true },
   { name: "Valdusoft", logo: "/images/valdusoft.webp" },
