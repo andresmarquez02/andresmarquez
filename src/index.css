@@ -510,6 +510,12 @@ img { display: block; max-width: 100%; }
   .pf-frame--visual { align-self: center; }
   .pf-title { padding-left: 16px; font-size: min(20vw, calc(130vw / var(--pf-chars, 8))); }
 }
+/* Projects without a screenshot: the copy takes the whole panel. */
+.pf-panel--text { z-index: 3; } /* above the centre line, which would strike through the copy */
+.pf-panel--text .pf-body { justify-content: center; }
+.pf-panel--text .pf-left { width: 100%; }
+.pf-panel--text .pf-left::after { display: none; }
+.pf-panel--text .pf-copy { display: block; max-width: 30ch; font-size: var(--text-statement-lg); line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) {
   .pf-media { margin-top: 8px; }
   .pf-title { margin-bottom: -4px; }

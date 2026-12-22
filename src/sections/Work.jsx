@@ -134,7 +134,7 @@ export default function Work() {
             <article
               key={p.id}
               id={`project-${p.id}`}
-              className={`pf-panel ${i % 2 === 0 ? "pf-panel--light" : "pf-panel--dark"}`}
+              className={`pf-panel ${i % 2 === 0 ? "pf-panel--light" : "pf-panel--dark"} ${p.visual || p.image ? "" : "pf-panel--text"}`}
               style={{ "--pf-chars": p.big.length }}
             >
               <div className="pf-body">
@@ -158,24 +158,26 @@ export default function Work() {
                     <span className="pf-visit pf-visit--off">{t("proj_private")}</span>
                   )}
                 </div>
-                <div className="pf-media">
-                  {p.visual ? (
-                    <figure className="pf-frame pf-frame--visual">
-                      {p.visual === "n8n" ? <GraphicN8n /> : <GraphicPipeline />}
-                    </figure>
-                  ) : (
-                    <figure className="pf-frame">
-                      <img
-                        src={`/images/projects/${p.image}.jpg`}
-                        alt={t(`proj_${p.id}_name`)}
-                        loading="lazy"
-                        decoding="async"
-                        width="1100"
-                        height="2400"
-                      />
-                    </figure>
-                  )}
-                </div>
+                {(p.visual || p.image) && (
+                  <div className="pf-media">
+                    {p.visual ? (
+                      <figure className="pf-frame pf-frame--visual">
+                        {p.visual === "n8n" ? <GraphicN8n /> : <GraphicPipeline />}
+                      </figure>
+                    ) : (
+                      <figure className="pf-frame">
+                        <img
+                          src={`/images/projects/${p.image}.jpg`}
+                          alt={t(`proj_${p.id}_name`)}
+                          loading="lazy"
+                          decoding="async"
+                          width="1100"
+                          height="2400"
+                        />
+                      </figure>
+                    )}
+                  </div>
+                )}
               </div>
               <p className="pf-title" aria-hidden>{p.big}</p>
             </article>

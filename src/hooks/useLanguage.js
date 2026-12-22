@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-
-const STORAGE_KEY = "lang";
-const DEFAULT_LANG = "en";
-const SUPPORTED = ["en", "es"];
+import { detectLanguage, storeLanguage, SUPPORTED_LANGS } from "../config/language";
 
 const LANGUAGE_LABELS = {
   en: "english",
@@ -12,24 +9,23 @@ const LANGUAGE_LABELS = {
 
 export function useLanguage() {
   const { i18n } = useTranslation();
-  const [language, setLanguage] = useState(
-    () => localStorage.getItem(STORAGE_KEY) ?? DEFAULT_LANG
-  );
+  const [language, setLanguage] = useState(detectLanguage);
 
   useEffect(() => {
     if (i18n.language !== language) i18n.changeLanguage(language);
-    localStorage.setItem(STORAGE_KEY, language);
     document.documentElement.lang = language; // screen readers pick the right voice
   }, [language, i18n]);
 
   const changeLanguage = (next) => {
-    if (SUPPORTED.includes(next)) setLanguage(next);
+    if (!SUPPORTED_LANGS.includes(next)) return;
+    storeLanguage(next); // only an explicit choice is saved, never the detected language
+    setLanguage(next);
   };
 
   return {
     language,
     changeLanguage,
-    supported: SUPPORTED,
+    supported: SUPPORTED_LANGS,
     labels: LANGUAGE_LABELS,
   };
 }
