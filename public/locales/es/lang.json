@@ -255,5 +255,9 @@
   "proj_qsm_tag": "Automatización · Sistema privado",
   "proj_mcontigo_name": "MContigo · Amazon ES/IT",
   "proj_mcontigo_desc": "Un pipeline diario en Python y pandas que detecta productos sin UID o Child ASIN válido, los valida con reglas confirmadas contra los datos reales y publica un historial por país en Google Sheets.",
-  "proj_mcontigo_tag": "Automatización de datos · Sistema privado"
+  "proj_mcontigo_tag": "Automatización de datos · Sistema privado",
+  "cookies_title": "Preferencias de cookies",
+  "cookies_text": "Con tu permiso, uso el píxel de Meta para saber qué anuncios traen visitas. Usa cookies y comparte datos de tu visita con Meta. Puedes cambiar de opinión al pie de la página.",
+  "cookies_reject": "Rechazar",
+  "cookies_accept": "Aceptar"
 }
