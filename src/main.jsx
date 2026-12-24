@@ -2,7 +2,10 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./config/i18next.config";
+import { initMetaPixel } from "./config/metaPixel";
 import "./index.css";
+
+initMetaPixel();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

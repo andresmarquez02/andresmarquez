@@ -1,6 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import CookieNotice from "./components/CookieNotice";
+import { isPixelAvailable, readConsent, saveConsent } from "./config/metaPixel";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import Brands from "./sections/Brands";
@@ -19,6 +21,12 @@ export default function App() {
   useLenis();
   const { i18n } = useTranslation();
   useMotion(i18n.language);
+  const [askConsent, setAskConsent] = useState(() => isPixelAvailable() && !readConsent());
+
+  const chooseConsent = (choice) => {
+    saveConsent(choice);
+    setAskConsent(false);
+  };
 
   // Section heights change with the language; pinned triggers must follow.
   useEffect(() => {
@@ -44,7 +52,8 @@ export default function App() {
         <Experience />
         <Contact />
       </main>
-      <Footer />
+      <Footer onCookies={isPixelAvailable() ? () => setAskConsent(true) : null} />
+      {askConsent && <CookieNotice onChoose={chooseConsent} />}
     </>
   );
 }

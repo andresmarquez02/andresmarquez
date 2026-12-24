@@ -703,3 +703,16 @@ img { display: block; max-width: 100%; }
 .pf-frame--visual > div { border-radius: 14px; overflow: hidden; border: 1px solid var(--pf-line); box-shadow: 0 24px 60px #00000047; }
 .gfx-term--lg { font-size: clamp(12px, 1.05vw, 15px); padding: 18px 22px 22px; }
 .gfx-term .ok { color: #7ee2a8; margin-right: 8px; }
+
+/* ───────────── Cookie notice ───────────── */
+.cookie-notice {
+  position: fixed; left: 24px; bottom: 24px; z-index: 35; width: min(420px, calc(100vw - 48px)); padding: 20px;
+  border: 1px solid var(--color-line-strong); border-radius: 14px; background: var(--color-bg); color: var(--color-text);
+}
+.cookie-notice p { font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-secondary); }
+.cookie-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.cookie-actions button { height: 44px; border-radius: 999px; background: var(--color-text); color: var(--color-bg); font-weight: 600; font-size: 0.9375rem; }
+.foot-cookies { justify-self: end; padding: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.foot-cookies:hover { color: #fff; }
+@media (max-width: 900px) { .foot-cookies { justify-self: start; } }
+@media (max-width: 600px) { .cookie-notice { left: 12px; bottom: 12px; width: calc(100vw - 24px); } }

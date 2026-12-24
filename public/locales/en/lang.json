@@ -268,5 +268,9 @@
   "proj_qsm_tag": "Automation · Private system",
   "proj_mcontigo_name": "MContigo · Amazon ES/IT",
   "proj_mcontigo_desc": "A daily Python and pandas pipeline that catches products without a valid UID or Child ASIN, validates them with rules confirmed against real data and publishes a per-country history to Google Sheets.",
-  "proj_mcontigo_tag": "Data automation · Private system"
+  "proj_mcontigo_tag": "Data automation · Private system",
+  "cookies_title": "Cookie preferences",
+  "cookies_text": "With your permission, I use the Meta pixel to learn which ads bring visitors. It uses cookies and shares data about your visit with Meta. You can change your mind at the bottom of the page.",
+  "cookies_reject": "Reject",
+  "cookies_accept": "Accept"
 }

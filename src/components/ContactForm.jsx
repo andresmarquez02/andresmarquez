@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { trackLead } from "../config/metaPixel";
 import { FORM_ENDPOINT } from "../data/contacts";
 
 export default function ContactForm() {
@@ -22,6 +23,7 @@ export default function ContactForm() {
     try {
       const response = await fetch(FORM_ENDPOINT, { method: "POST", body, headers: { Accept: "application/json" } });
       setStatus(response.ok ? "sent" : "error");
+      if (response.ok) trackLead();
     } catch {
       setStatus("error");
     } finally {

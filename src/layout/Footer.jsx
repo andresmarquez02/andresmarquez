@@ -9,7 +9,7 @@ const SOCIALS = CONTACTS.filter((c) => !c.url.startsWith("mailto:") && !c.url.st
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function Footer() {
+export default function Footer({ onCookies }) {
   const { t } = useTranslation();
   const [showTop, setShowTop] = useState(false);
   const [footRef, seen] = useInView(0.05);
@@ -68,6 +68,7 @@ export default function Footer() {
         <div className="foot-small">
           <span>© {new Date().getFullYear()} Andrés Márquez · {t("foot_rights")}</span>
           <span>{t("footer_built")}</span>
+          {onCookies && <button type="button" className="foot-cookies" onClick={onCookies}>{t("cookies_title")}</button>}
         </div>
       </div>
 
