@@ -57,10 +57,15 @@ export default function Hero() {
             ))}
           </ul>
           <div className="ko2-actions">
-            <a className="ko2-btn" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              {t("hero_cta")}
-              <Arrow size={18} />
-            </a>
+            <div className="ko2-ctas">
+              <a className="ko2-btn" href="#contact">
+                {t("hero_cta")}
+                <Arrow size={18} />
+              </a>
+              <a className="ko2-btn ko2-btn--ghost" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                {t("cta_wa")}
+              </a>
+            </div>
             <div className="ko2-proof">
               <span className="avatar-stack" aria-hidden>
                 {PROOF_LOGOS.map(({ src, photo }) => (

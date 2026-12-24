@@ -43,6 +43,7 @@ export default function App() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <Contact />
         <Familiar />
         <Statement />
         <Services />
@@ -50,7 +51,6 @@ export default function App() {
         <Work />
         <Brands />
         <Experience />
-        <Contact />
       </main>
       <Footer onCookies={isPixelAvailable() ? () => setAskConsent(true) : null} />
       {askConsent && <CookieNotice onChoose={chooseConsent} />}
