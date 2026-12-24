@@ -568,6 +568,7 @@ img { display: block; max-width: 100%; }
 
 .cform { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .cform-wide { grid-column: 1 / -1; }
+.cform-trap { position: absolute; left: -9999px; }
 .cform-field { display: grid; align-content: start; gap: 8px; }
 .cform-field > span { font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.01em; }
 .cform-field em { font-style: normal; font-weight: 500; color: var(--color-text-tertiary); }
