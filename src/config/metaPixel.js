@@ -1,5 +1,5 @@
-// Public identifier from Meta Events Manager. While it is empty the pixel never loads.
-export const META_PIXEL_ID = "";
+// Public identifier from Meta Events Manager. Empty it to switch the pixel and its notice off.
+export const META_PIXEL_ID = "2060642577954968";
 
 // Local runs and Netlify deploy previews must not count as visits.
 const LIVE_HOSTS = ["andresmarquez.site", "www.andresmarquez.site", "andresmarquez02.netlify.app"];
