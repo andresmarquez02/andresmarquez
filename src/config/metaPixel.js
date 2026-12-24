@@ -43,6 +43,12 @@ export function readConsent() {
   }
 }
 
+const canTrack = () => started && consent === "granted";
+
+export function trackLead() {
+  if (canTrack()) window.fbq("track", "Lead");
+}
+
 function startPixel() {
   started = true;
   loadPixel();
@@ -51,7 +57,7 @@ function startPixel() {
 
   // One listener covers every WhatsApp and email link on the page.
   document.addEventListener("click", (event) => {
-    if (consent !== "granted") return;
+    if (!canTrack()) return;
     const link = event.target.closest?.("a[href]");
     const method = link && contactMethod(link.href);
     if (method) window.fbq("track", "Contact", { method });
