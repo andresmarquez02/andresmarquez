@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Split from "../components/Split";
 import Arrow from "../components/Arrow";
+import ContactForm from "../components/ContactForm";
 import { EMAIL, WHATSAPP_URL } from "../data/contacts";
 
 export default function Contact() {
@@ -14,14 +15,17 @@ export default function Contact() {
         <span className="hx-accent"><Split text={t("cta_h_accent")} /></span>
       </h2>
       <div className="hcta-side" data-rise>
-        <p>{t("contact_lead")}</p>
-        <div className="hcta-links">
-          <a className="hx-arrow-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-            {t("cta_wa")}
-            <Arrow />
-          </a>
-          <a className="hcta-tel" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <div className="hcta-intro">
+          <p>{t("contact_lead")}</p>
+          <div className="hcta-links">
+            <a className="hx-arrow-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              {t("cta_wa")}
+              <Arrow />
+            </a>
+            <a className="hcta-tel" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
         </div>
+        <ContactForm />
       </div>
     </section>
   );
