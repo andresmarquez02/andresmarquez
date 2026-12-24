@@ -1,35 +1,36 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useForm } from "@formspree/react";
 import { useTranslation } from "react-i18next";
-import { FORM_ENDPOINT } from "../data/contacts";
+import { FORMSPREE_ID } from "../data/contacts";
 
 export default function ContactForm() {
   const { t } = useTranslation();
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [state, submit] = useForm(FORMSPREE_ID);
   const sentRef = useRef(null);
   const inFlight = useRef(false); // state updates too late to stop a fast double click
 
   // The form is replaced by the confirmation, so focus has to move with it.
   useEffect(() => {
-    if (status === "sent") sentRef.current?.focus();
-  }, [status]);
+    if (state.succeeded) sentRef.current?.focus();
+  }, [state.succeeded]);
 
   const onSubmit = async (event) => {
     event.preventDefault();
     if (inFlight.current) return;
     inFlight.current = true;
-    const body = new FormData(event.currentTarget);
-    setStatus("sending");
     try {
-      const response = await fetch(FORM_ENDPOINT, { method: "POST", body, headers: { Accept: "application/json" } });
-      setStatus(response.ok ? "sent" : "error");
-    } catch {
-      setStatus("error");
+      await submit(event);
     } finally {
       inFlight.current = false;
     }
   };
 
-  if (status === "sent") {
+  let error = null;
+  if (state.errors && !state.submitting) {
+    error = state.errors.getFieldErrors("email").length ? "form_error_email" : "form_error";
+  }
+
+  if (state.succeeded) {
     return (
       <div ref={sentRef} className="cform-sent" tabIndex={-1} role="status">
         <h3>{t("form_sent_title")}</h3>
@@ -39,7 +40,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="cform" action={FORM_ENDPOINT} method="POST" onSubmit={onSubmit} aria-label={t("form_label")}>
+    <form className="cform" action={`https://formspree.io/f/${FORMSPREE_ID}`} method="POST" onSubmit={onSubmit} aria-label={t("form_label")}>
       <input type="hidden" name="_subject" value={t("form_subject")} />
       {/* Formspree drops any submission that fills this in; people never see it. */}
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden hidden />
@@ -62,10 +63,10 @@ export default function ContactForm() {
       </label>
 
       <div className="cform-wide cform-foot">
-        <button type="submit" className="cform-btn" aria-disabled={status === "sending"}>
-          {t(status === "sending" ? "form_sending" : "form_send")}
+        <button type="submit" className="cform-btn" aria-disabled={state.submitting}>
+          {t(state.submitting ? "form_sending" : "form_send")}
         </button>
-        <p className="cform-error" role="alert">{status === "error" && t("form_error")}</p>
+        <p className="cform-error" role="alert">{error && t(error)}</p>
       </div>
     </form>
   );

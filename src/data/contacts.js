@@ -26,4 +26,4 @@ export const CONTACTS = [
 export const WHATSAPP_URL = "https://wa.me/+584129298833";
 
 // Formspree forwards every submission to the inbox set in its dashboard.
-export const FORM_ENDPOINT = "https://formspree.io/f/xayzqqpz";
+export const FORMSPREE_ID = "xayzqqpz";

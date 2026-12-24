@@ -235,6 +235,7 @@
   "form_send": "Enviar mensaje",
   "form_sending": "Enviando…",
   "form_error": "No se pudo enviar. Inténtalo de nuevo o escríbeme por WhatsApp.",
+  "form_error_email": "Revisa el correo: parece que no es válido.",
   "form_sent_title": "Gracias, tu mensaje ya está enviado.",
   "form_sent_text": "Lo leo y te respondo por correo o por WhatsApp.",
   "foot_pages": "Páginas",

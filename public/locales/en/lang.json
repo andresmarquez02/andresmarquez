@@ -235,6 +235,7 @@
   "form_send": "Send message",
   "form_sending": "Sending…",
   "form_error": "It could not be sent. Try again or message me on WhatsApp.",
+  "form_error_email": "Check the email address: it does not look valid.",
   "form_sent_title": "Thank you, your message has been sent.",
   "form_sent_text": "I’ll read it and reply by email or WhatsApp.",
   "foot_pages": "Pages",
