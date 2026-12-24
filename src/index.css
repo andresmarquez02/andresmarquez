@@ -239,6 +239,8 @@ img { display: block; max-width: 100%; }
   background: var(--color-text); color: var(--color-bg); font-weight: 700; letter-spacing: -0.01em; transition: transform 0.25s var(--ease-expo);
 }
 .ko2-btn:hover { transform: translateY(-2px); }
+.ko2-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.ko2-btn--ghost { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text-tertiary); }
 .ko2-markwrap { position: absolute; inset-inline: 0; bottom: -9.4vw; z-index: 0; pointer-events: none; overflow: hidden; }
 .ko2-mark {
   display: block; position: relative; width: max-content; margin: 0 0 0 -0.8vw; white-space: nowrap;
@@ -554,17 +556,22 @@ img { display: block; max-width: 100%; }
 .rev-head p { margin-top: 1rem; color: var(--color-text-tertiary); font-weight: 500; max-width: 54ch; }
 
 /* ───────────── CTA + footer ───────────── */
-.hcta { display: flex; flex-direction: column; gap: clamp(1.5rem, 3vw, 2.25rem); max-width: var(--wrap); margin-inline: auto; padding: var(--section-y) var(--gutter); color: var(--color-text); }
-.hcta-h { font-weight: 900; letter-spacing: -0.05em; line-height: 0.92; font-size: clamp(2.5rem, 7vw, 7rem); }
+/* The hero wordmark hangs --mark-drop into this section; links to it land past that. */
+.hcta {
+  --mark-drop: 10vw;
+  display: grid; grid-template-columns: var(--split); align-items: start; gap: var(--split-gap); max-width: var(--wrap); margin-inline: auto;
+  padding: calc(var(--mark-drop) + var(--header-h) + 1.75rem) var(--gutter) var(--section-y); scroll-margin-top: calc(-1 * var(--mark-drop)); color: var(--color-text);
+}
+.hcta-h { font-weight: 900; letter-spacing: -0.05em; line-height: 0.92; font-size: clamp(2.5rem, 4.6vw, 4.75rem); }
 .hcta-h > span { display: block; }
 .hcta-h .hx-accent { margin-left: 0.2em; }
-.hcta-side { display: grid; grid-template-columns: var(--split); align-items: start; gap: var(--split-gap); }
 .hcta-intro { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }
 .hcta-intro > p { max-width: 40ch; font-weight: 500; line-height: 1.65; letter-spacing: -0.01em; color: var(--color-text-tertiary); }
 .hcta-links { display: flex; flex-direction: column; flex: none; align-items: flex-start; gap: 1rem; }
 .hcta-tel { font-weight: 600; letter-spacing: -0.02em; color: var(--color-text-tertiary); }
 .hcta-tel:hover { color: var(--color-text); }
-@media (max-width: 899px) { .hcta-side { grid-template-columns: minmax(0, 1fr); } }
+/* Stacked: the form comes right after the intro line, WhatsApp and email after the form. */
+@media (max-width: 899px) { .hcta { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .hcta-intro { display: contents; } .hcta-links { order: 1; } }
 
 .cform { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .cform-wide { grid-column: 1 / -1; }

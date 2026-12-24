@@ -52,7 +52,7 @@ export default function Footer({ onCookies }) {
             <i className="lab la-whatsapp" aria-hidden />
             {t("cta_wa")}
           </a>
-          <a className="foot-pill" href={`mailto:${EMAIL}`}>
+          <a className="foot-pill" href="#contact">
             <i className="lar la-envelope" aria-hidden />
             {t("hero_cta")}
           </a>
