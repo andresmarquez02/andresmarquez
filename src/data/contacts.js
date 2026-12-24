@@ -25,5 +25,5 @@ export const CONTACTS = [
 
 export const WHATSAPP_URL = "https://wa.me/+584129298833";
 
-// Formspree forwards every submission to the inbox set in its dashboard.
-export const FORM_ENDPOINT = "https://formspree.io/f/xayzqqpz";
+// n8n production webhook. It receives JSON: nombre, email, whatsapp, mensaje, website (bot trap).
+export const FORM_WEBHOOK = "https://n8n.jose-hernandez.dev/webhook/contacto-web";

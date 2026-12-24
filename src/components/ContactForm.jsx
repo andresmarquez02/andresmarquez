@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { trackLead } from "../config/metaPixel";
-import { FORM_ENDPOINT } from "../data/contacts";
+import { FORM_WEBHOOK } from "../data/contacts";
 
 export default function ContactForm() {
   const { t } = useTranslation();
@@ -18,10 +18,10 @@ export default function ContactForm() {
     event.preventDefault();
     if (inFlight.current) return;
     inFlight.current = true;
-    const body = new FormData(event.currentTarget);
+    const body = JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)));
     setStatus("sending");
     try {
-      const response = await fetch(FORM_ENDPOINT, { method: "POST", body, headers: { Accept: "application/json" } });
+      const response = await fetch(FORM_WEBHOOK, { method: "POST", body, headers: { "Content-Type": "application/json" } });
       setStatus(response.ok ? "sent" : "error");
       if (response.ok) trackLead();
     } catch {
@@ -41,10 +41,11 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="cform" action={FORM_ENDPOINT} method="POST" onSubmit={onSubmit} aria-label={t("form_label")}>
-      <input type="hidden" name="_subject" value={t("form_subject")} />
-      {/* Formspree drops any submission that fills this in; people never see it. */}
-      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden hidden />
+    <form className="cform" onSubmit={onSubmit} aria-label={t("form_label")}>
+      {/* Bot trap: people never see it, so the n8n flow can discard anything that fills it in. */}
+      <div className="cform-trap" aria-hidden>
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
 
       <label className="cform-field">
         <span>{t("form_name")}</span>
